@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Tarot 2027 — 신년 3장 타로 리딩</title>
+<meta name="description" content="과거·현재·2027년, 세 장의 메이저 아르카나로 새해를 읽는 무료 K-Tarot 타로 리딩. 질문을 적고 카드를 뒤집어 나만의 2027년 카드를 저장하세요. 한국어/English.">
+<meta property="og:title" content="K-Tarot 2027 — 신년 3장 타로 리딩">
+<meta property="og:description" content="Past, Present, 2027 — a free three-card Major Arcana tarot reading with a downloadable 2027 share card. KO/EN.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bokchii.github.io/k-tarot-2027/">
+<meta property="og:image" content="https://bokchii.github.io/k-tarot-2027/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2ede3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="K-Tarot 2027">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.4 7.1 7.1 2.4-7.1 2.4L12 20.5l-2.4-7.1L2.5 11l7.1-2.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="12" cy="11" r="2" fill="currentColor"/></svg>
+      <span class="brand-name">K-Tarot <em>2027</em></span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="https://bokchii.github.io/k-saju-oracle/" target="_blank" rel="noopener" data-i18n="navSaju">K-Saju Oracle</a>
+      <a href="https://bokchii.github.io/year-reset-card-2027/" target="_blank" rel="noopener" data-i18n="navReset">연말 리셋 카드</a>
+      <div class="lang-toggle" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn" data-lang="ko">KO</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow"><span data-i18n="heroEyebrow">VOL. 2027 · NEW YEAR TAROT READING</span></p>
+    <h1><span data-i18n="heroTitle1">2027,</span> <em data-i18n="heroTitle2">세 장의 카드</em></h1>
+    <p class="lede" data-i18n="heroSub">지나온 시간과 지금 서 있는 자리, 그리고 2027년이 건네는 세 장의 메이저 아르카나. 질문을 적고 카드를 뒤집어 보세요. 카드는 언제나 당신 편에서 조용히 말을 겁니다.</p>
+    <ul class="hero-meta" aria-label="Spread">
+      <li><span>I</span> <b data-i18n="metaPast">과거</b></li>
+      <li><span>II</span> <b data-i18n="metaPresent">현재</b></li>
+      <li><span>III</span> <b data-i18n="metaFuture">2027</b></li>
+      <li class="meta-rule" aria-hidden="true"></li>
+      <li class="meta-note" data-i18n="metaDeck">MAJOR ARCANA · XXII</li>
+    </ul>
+  </section>
+
+  <section class="stage" aria-live="polite">
+
+    <!-- Question & draw -->
+    <div class="draw-panel" id="draw-panel">
+      <div class="q-field">
+        <label for="question"><span data-i18n="qLabel">2027년에 묻고 싶은 것</span> <small data-i18n="qOptional">(선택)</small></label>
+        <input id="question" type="text" maxlength="80" autocomplete="off" data-i18n-placeholder="qPlaceholder" placeholder="예: 나는 올해 무엇에 마음을 쏟아야 할까?">
+      </div>
+      <div class="draw-row">
+        <div class="deck-stack" id="deck-stack" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <span class="deck-star">✦</span>
+        </div>
+        <div class="draw-cta">
+          <button type="button" class="btn btn-ink btn-draw" id="btn-draw">
+            <span data-i18n="btnDraw">카드를 섞고 세 장 뽑기</span>
+            <span aria-hidden="true">→</span>
+          </button>
+          <p class="form-note" data-i18n="drawNote">질문과 카드는 서버로 전송되지 않고 이 브라우저 안에서만 머물러요.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Three-card spread -->
+    <div class="spread-wrap" id="spread-wrap" hidden>
+      <p class="asked-line" id="asked-line" hidden></p>
+      <div class="spread" id="spread">
+        <!-- 3 slots injected by JS -->
+      </div>
+      <div class="spread-controls" id="spread-controls">
+        <button type="button" class="btn btn-ink" id="btn-flip-all" data-i18n="btnFlipAll">세 장 모두 뒤집기</button>
+        <button type="button" class="btn btn-outline" id="btn-redraw" data-i18n="btnRedraw">다시 섞기</button>
+        <button type="button" class="btn btn-text" id="btn-question" data-i18n="btnQuestion">질문 바꾸기</button>
+      </div>
+      <p class="spread-hint" id="spread-hint" data-i18n="spreadHint">카드를 하나씩 눌러 뒤집어 보세요. 카드는 정방향 또는 역방향으로 나옵니다.</p>
+    </div>
+  </section>
+
+  <!-- Reading -->
+  <section class="reading" id="reading" hidden aria-live="polite"></section>
+
+  <details class="card-ivory glossary">
+    <summary><span data-i18n="glossaryTitle">타로 읽는 법 · How to read this spread</span><span class="plus" aria-hidden="true"></span></summary>
+    <dl>
+      <div><dt data-i18n="g1t">세 장의 스프레드</dt><dd data-i18n="g1d">첫 카드는 과거(지나온 시간이 남긴 것), 두 번째 카드는 현재(지금 서 있는 자리), 세 번째 카드는 2027년(새해가 건네는 방향)을 읽습니다.</dd></div>
+      <div><dt data-i18n="g2t">정방향과 역방향</dt><dd data-i18n="g2d">카드가 바로 놓이면 정방향, 거꾸로 놓이면 역방향입니다. 역방향은 나쁜 뜻이 아니라 그 기운이 안쪽으로 향하거나 한 번 더 돌아볼 자리라는 신호로 읽어요.</dd></div>
+      <div><dt data-i18n="g3t">메이저 아르카나 22장</dt><dd data-i18n="g3d">바보(0)에서 세계(XXI)까지 22장. 인생의 큰 국면과 성장의 갈림길을 상징하는 카드들입니다. 질문을 마음에 두고 카드를 천천히 뒤집어 보세요.</dd></div>
+      <div><dt data-i18n="g4t">안내</dt><dd data-i18n="g4d">이 리딩은 오락과 자기성찰을 위한 콘텐츠이며, 의학·법률·투자 등 전문적 판단의 근거가 아닙니다. 중요한 결정은 스스로의 판단과 전문가의 조언과 함께 내려 주세요.</dd></div>
+    </dl>
+  </details>
+
+  <section class="card-ivory support-card" id="support">
+    <div>
+      <p class="eyebrow" data-i18n="supportEyebrow">SUPPORT</p>
+      <h2 data-i18n="supportTitle">이 리딩이 마음에 닿았다면</h2>
+      <p data-i18n="supportDesc">K-Tarot 2027은 광고 없이 0원으로 운영되는 무료 도구예요. 커피 한 잔으로 응원해 주시면 다음 무료 오라클을 만드는 데 큰 힘이 됩니다.</p>
+    </div>
+    <a class="btn support-btn is-placeholder" id="support-link" href="#" aria-disabled="true" data-i18n="supportBtnPending">후원 링크 준비 중</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p class="footer-cross">
+      <span data-i18n="crossLabel">함께 보면 좋은 무료 도구</span>
+      <a href="https://bokchii.github.io/k-saju-oracle/" target="_blank" rel="noopener">K-Saju Oracle ↗</a>
+      <a href="https://bokchii.github.io/year-reset-card-2027/" target="_blank" rel="noopener" data-i18n="crossReset">2026→2027 연말 리셋 카드 ↗</a>
+    </p>
+    <p data-i18n="footerLine">K-Tarot 2027 · 오락과 자기성찰을 위한 무료 도구이며, 전문 상담을 대신하지 않습니다.</p>
+    <p class="footer-links"><a href="https://github.com/BokChii/k-tarot-2027" target="_blank" rel="noopener">GitHub</a> · <a href="#" id="back-top" data-i18n="footerTop">처음으로</a></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="tarot-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
